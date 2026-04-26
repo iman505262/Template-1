@@ -1,0 +1,102 @@
+# ============================================
+#   Million Dollar Challenge Simulator (Template 1)
+#   Author: Iman Zahroony
+#   Course: Intermediate Programming
+#
+#   Description:
+#   A basic text-based version of a financial game
+#   where the player tries to reach $1,000,000 by
+#   making simple choices like working, investing,
+#   or gambling.
+# ============================================
+
+import random
+
+# -----------------------------
+# GAME VARIABLES
+# -----------------------------
+
+balance = 10000
+goal = 1000000
+turn = 1
+
+
+# -----------------------------
+# FUNCTIONS
+# -----------------------------
+
+def show_status():
+    print("\n----------------------------")
+    print(f"Turn: {turn}")
+    print(f"Balance: ${balance}")
+    print("----------------------------")
+
+
+def get_choice():
+    print("\nChoose an action:")
+    print("1. Work (safe)")
+    print("2. Invest (risk)")
+    print("3. Gamble (high risk)")
+    return input("Enter choice (1-3): ")
+
+
+def work():
+    global balance
+    gain = random.randint(500, 2000)
+    balance += gain
+    print(f"You worked and earned ${gain}")
+
+
+def invest():
+    global balance
+    if random.random() < 0.6:
+        gain = random.randint(1000, 4000)
+        balance += gain
+        print(f"Investment success! +${gain}")
+    else:
+        loss = random.randint(500, 3000)
+        balance -= loss
+        print(f"Investment failed! -${loss}")
+
+
+def gamble():
+    global balance
+    if random.random() < 0.4:
+        gain = random.randint(3000, 10000)
+        balance += gain
+        print(f"JACKPOT! +${gain}")
+    else:
+        loss = random.randint(2000, 8000)
+        balance -= loss
+        print(f"You lost... -${loss}")
+
+
+# -----------------------------
+# MAIN GAME LOOP
+# -----------------------------
+
+while True:
+    show_status()
+
+    # WIN CONDITION
+    if balance >= goal:
+        print("\n🎉 You reached $1,000,000! You win!")
+        break
+
+    # LOSE CONDITION
+    if balance <= 0:
+        print("\n💀 You went broke. Game over.")
+        break
+
+    choice = get_choice()
+
+    if choice == "1":
+        work()
+    elif choice == "2":
+        invest()
+    elif choice == "3":
+        gamble()
+    else:
+        print("Invalid choice.")
+
+    turn += 1
